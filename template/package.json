@@ -1,12 +1,16 @@
 {
-  "name": "snapp-app",
+  "name": "{{APP_NAME}}",
   "version": "1.0.0",
-  "description": "My snapp app",
+  "description": "My Snapp app",
+  "type": "module",
   "scripts": {
-    "snapp": "npx snapp build -E public -W",
-    "snapp:minify": "npx snapp build -E public -M"
+    "dev": "npx snapp build -W",
+    "build": "npx snapp build -M"
+  },
+  "dependencies": {
+    "@snappjs/core": "^3.0.0"
   },
   "devDependencies": {
-    "snapp-kit": "^3.0.0"
+    "snapp-kit": "^3.1.0"
   }
 }

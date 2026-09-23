@@ -38,14 +38,27 @@ Example:
   fs.mkdirSync(targetPath, { recursive: true });
   fs.cpSync(templatePath, targetPath, { recursive: true });
 
+  // Replace {{APP_NAME}} in template files
+  const packageJsonPath = path.join(targetPath, "package.json");
+  if (fs.existsSync(packageJsonPath)) {
+    let content = fs.readFileSync(packageJsonPath, "utf-8");
+    fs.writeFileSync(packageJsonPath, content.replace(/{{APP_NAME}}/g, appName));
+  }
+
+  const indexHtmlPath = path.join(targetPath, "index.html");
+  if (fs.existsSync(indexHtmlPath)) {
+    let content = fs.readFileSync(indexHtmlPath, "utf-8");
+    fs.writeFileSync(indexHtmlPath, content.replace(/{{APP_NAME}}/g, appName));
+  }
+
   console.log(`
-Successfully created Snapp app!
+Successfully created Snapp app: ${appName}!
 
 Next:
   cd ${appName}
 
   npm install
-  npm run snapp
+  npm run dev
 `);
 } catch (error) {
   console.error("❌ Some error came up:", error.message);

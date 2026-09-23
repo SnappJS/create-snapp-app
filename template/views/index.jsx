@@ -1,5 +1,4 @@
-
-import snapp from "../src/snapp.js"
+import snapp from "@snappjs/core"
 import Links from "./components/Links"
 
 const App = () => {
@@ -9,7 +8,7 @@ const App = () => {
   return <div className="center-div">
       
       <img style={{width: "auto", height: "200px"}} src="assets/snapp.png" alt="snapp" />
-      <h2>Welcome to snapp {() => count.value}</h2>
+      <h2>Welcome to Snapp {() => count.value}</h2>
 
       <button 
         className="button"
@@ -23,5 +22,7 @@ const App = () => {
 
 }
 
-const SnappBody = document.querySelector("#snapp-body");
-snapp.render(SnappBody, App())
+const app = snapp.select("#app");
+snapp.render(app, App(), null, () => {
+  console.log("Snapp rendered successfully")
+})
