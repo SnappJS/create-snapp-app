@@ -6,5 +6,6 @@ Create new **Snapp** apps easily:
 npm create snapp-app myApp
 
 cd myApp
-npm run snapp
+npm install
+npm run dev
 ```
